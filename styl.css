@@ -1,0 +1,87 @@
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-standard-normal.woff2) format('woff2');font-weight:400 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-ext-standard-normal.woff2) format('woff2');font-weight:400 900;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Bodoni;font-style:italic;src:url(fonts/bodoni-moda-latin-standard-italic.woff2) format('woff2');font-weight:400 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Bodoni;font-style:italic;src:url(fonts/bodoni-moda-latin-ext-standard-italic.woff2) format('woff2');font-weight:400 900;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Hanken;src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Hanken;src:url(fonts/hanken-grotesk-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-02BA,U+1E00-1E9F}
+:root{--ink:#1C1A18;--soft:#45403A;--ivory:#F6F1E7;--mute:#D8CFBF;--gold:#C9A25A;--deepgold:#7A5A1E}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#0c2c25;cursor:none}
+body.mysz{cursor:default}
+#jedwab{position:fixed;inset:0;width:100vw;height:100vh}
+#scena{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;font:400 30px/1.4 Hanken,Arial,sans-serif;color:var(--ink)}
+section{position:absolute;inset:0;visibility:hidden;--t:var(--ink);--s:var(--soft);--l:rgba(28,26,24,.28);--acc:var(--deepgold);color:var(--t)}
+section.ciemny{--t:var(--ivory);--s:var(--mute);--l:rgba(246,241,231,.3);--acc:#E3C284}
+::selection{background:var(--gold);color:var(--ink)}
+.a{position:absolute}
+h1,h2,h3,.b{font-family:Bodoni,Georgia,serif;font-weight:500;letter-spacing:-.015em}
+h1{font-size:168px;line-height:1}
+h2{position:absolute;left:120px;top:92px;font-size:86px;line-height:1.1;white-space:nowrap}
+h3{font-size:42px;line-height:1.15;letter-spacing:-.005em}
+i{font-style:italic}
+p{color:var(--s)}
+.g{position:absolute;will-change:transform}
+svg{position:absolute;overflow:visible}
+.nic{fill:none;stroke:url(#zloto);stroke-width:4;stroke-linecap:round}
+.podpis{position:absolute;font-size:26px;line-height:1.25;text-align:center;font-weight:500;color:var(--t)}
+#postep{position:fixed;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);opacity:.75}
+/* metki */
+.metka{position:absolute;width:370px;height:430px;padding:104px 36px 0;border-radius:14px;background:linear-gradient(155deg,#1f4f43,#0f3129 70%);box-shadow:0 26px 50px rgba(20,20,15,.32),inset 0 0 0 1px rgba(227,194,132,.45);transform-origin:50% 44px}
+.metka::before{content:"";position:absolute;left:167px;top:26px;width:36px;height:36px;border-radius:50%;background:#E3DFD6;border:7px solid var(--gold)}
+.metka::after{content:"";position:absolute;left:183px;top:calc(34px - var(--h));width:3px;height:var(--h);background:linear-gradient(90deg,#8C6726,#EBD19A,#B58A3E)}
+.metka h3{color:var(--ivory);font-size:46px}
+.metka p{color:var(--mute);margin-top:16px}
+/* kolumny */
+.siatka{position:absolute;left:120px;right:120px;display:grid}
+.siatka>div{padding:22px 28px 22px 0;border-top:1px solid var(--l);font-size:31px;line-height:1.3;color:var(--s)}
+.siatka>.n{color:var(--t);font-weight:650}
+.siatka>.h{border-top:0;font:500 46px/1.1 Bodoni,Georgia,serif;color:var(--t);padding-top:0}
+.gesta>div{padding:14px 24px 14px 0;font-size:29px;line-height:1.24}
+.gesta>.h{font-size:38px;padding-top:0}
+/* zestaw */
+.lista{position:absolute;left:1270px;width:540px}
+.lista>div{border-top:1px solid var(--l);padding:18px 0 20px}
+.lista h3{font-size:36px}
+.lista p{font-size:28px;line-height:1.32;margin-top:4px}
+.skala{position:absolute;left:1270px;top:116px;width:540px;height:70px;font-size:26px;color:var(--t)}
+.skala::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:var(--t);opacity:.4}
+.skala span{position:absolute;top:30px}.skala span+span{right:0}
+.kropka{position:absolute;top:0;left:0;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F2DCA8,#C9A25A 55%,#8C6726)}
+/* kolory */
+.kol{position:absolute;inset:0;color:var(--ivory)}
+.kol .nazwa{position:absolute;left:104px;top:590px;font:500 330px/1 Bodoni,Georgia,serif;letter-spacing:-.035em;white-space:nowrap}
+.kol .mowi{position:absolute;left:120px;top:250px;width:900px;font:italic 500 68px/1.16 Bodoni,Georgia,serif}
+.kol .gdzie{position:absolute;left:120px;top:366px;width:800px;font-size:34px;color:inherit}
+.kol.j{color:var(--ink)}
+.probki{position:absolute;right:120px;top:96px;display:flex;gap:14px;align-items:flex-start}
+.probki div{width:74px;height:112px;border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.35);background-size:cover}
+.okno{position:absolute;left:120px;top:262px;width:960px;height:690px;overflow:hidden;border-radius:6px;box-shadow:0 30px 60px rgba(20,18,14,.3)}
+.pasy{position:absolute;inset:0;display:flex}
+.pasy div{position:relative;background-size:cover;background-position:center;color:var(--ivory)}
+.pasy .c{color:var(--ink)}
+.pasy b{position:absolute;left:26px;top:18px;font:500 100px/1 Bodoni,Georgia,serif;letter-spacing:-.03em}
+.pasy span{position:absolute;left:28px;bottom:26px;font-size:30px;line-height:1.25;font-weight:600}
+.pasy div:last-child b{font-size:56px;left:16px}.pasy div:last-child span{left:20px;writing-mode:vertical-rl;transform:rotate(180deg);bottom:26px}
+/* wizytowki */
+.wiz{position:absolute;width:520px;height:300px;border-radius:6px;background:linear-gradient(150deg,#FBF7EE,#E9E1D1);color:var(--ink);padding:48px;box-shadow:0 30px 60px rgba(0,0,0,.42),inset 0 0 0 1px rgba(201,162,90,.9)}
+.wiz .b{font-size:58px;line-height:1.05}.wiz p{color:var(--soft);margin-top:14px}
+/* online */
+.wiersz{position:relative;border-top:1px solid var(--l);height:134px;padding-top:16px}
+.wiersz h3{font-size:36px}
+.wiersz p{position:absolute;top:62px;font-size:28px;line-height:1.28;width:100%}
+.wiersz .ok{color:var(--ink);font-weight:550}
+.zasada{position:absolute;left:270px;font:500 58px/1.15 Bodoni,Georgia,serif;white-space:nowrap}
+.iskra{opacity:0;left:0;top:0;position:absolute;width:6px;height:6px;border-radius:50%;background:#FFC978;box-shadow:0 0 14px 4px rgba(255,150,60,.6)}
+/* widok prowadzacego */
+body.notatki{cursor:default;background:#181613;overflow:auto}
+#notatki{display:none}
+body.notatki #jedwab,body.notatki #scena,body.notatki #postep{display:none}
+body.notatki #notatki{display:block;max-width:1000px;margin:0 auto;padding:40px 32px 120px;font:26px/1.55 Hanken,Arial,sans-serif;color:#F6F1E7}
+#notatki .gora{display:flex;justify-content:space-between;gap:24px;font-size:22px;color:#D8CFBF;margin-bottom:24px}
+#notatki h3{font-size:48px;margin-bottom:20px}
+#notatki #tresc p{color:#F6F1E7;margin-bottom:20px}#notatki #tresc .klik{color:#E3C284;font-weight:650}
+#notatki #dalej{font-size:22px;margin-top:32px}
+/* optyczny rozmiar: grubsze wlosy liter, czytelne na rzutniku */
+h1,h2,.kol .mowi,.liczba,.nazwa,.zasada,.cyt,.mowi,.w1,.w2,.pasy b,.pasy div:last-child b,.wiz .b,.siatka>.h,.gesta>.h{font-variation-settings:'opsz' 30}
+h3,.siatka>.h,.gesta>.h,p.b{font-variation-settings:'opsz' 18}
+h1,.liczba,.kol .nazwa,.w1,.w2{font-variation-settings:'opsz' 44}
